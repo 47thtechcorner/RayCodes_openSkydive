@@ -1,0 +1,12 @@
+{
+  "window_title": "openSkydive - Antigravity IDE - README.md [Administrator]",
+  "screenshot": "inputs/1_vscode_screen.png",
+  "viewport": {"width": 1347, "height": 751},
+  "controls": [
+    {"id": "explorer_tree", "name": "Explorer", "role": "Tree", "uia_box": [52, 42, 202, 625]},
+    {"id": "active_editor", "name": "README.md Editor", "role": "Document", "uia_box": [256, 102, 1085, 618]},
+    {"id": "preview_button", "name": "Open Preview", "role": "Button", "uia_box": [1140, 46, 28, 28]},
+    {"id": "search_button", "name": "Search", "role": "Button", "uia_box": [1096, 10, 26, 26]},
+    {"id": "problems_status", "name": "Problems", "role": "StatusBar", "uia_box": [32, 724, 78, 24]}
+  ]
+}

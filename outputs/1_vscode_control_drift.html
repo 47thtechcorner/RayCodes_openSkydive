@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VS Code Control Drift Audit — openSkydive</title>
+<style>
+  body { background:#060913; color:#f8fafc; font-family:Segoe UI, sans-serif; margin:0; padding:32px; }
+  .wrap { max-width:1160px; margin:0 auto; display:flex; flex-direction:column; gap:24px; }
+  .card { background:#0d1324; border:1px solid rgba(148,163,184,0.2); border-radius:14px; padding:22px; }
+  h1 { margin:0 0 8px; font-size:26px; }
+  .sub { color:#94a3b8; font-size:14.5px; margin:0; }
+  .legend { display:flex; gap:18px; margin-top:12px; font-size:13.5px; }
+  .leg-item { display:flex; align-items:center; gap:8px; }
+  .dot-g { width:12px; height:12px; border:2px solid #10b981; background:rgba(16,185,129,0.2); border-radius:3px; }
+  .dot-r { width:12px; height:12px; background:#f43f5e; border-radius:50%; }
+  .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .m-box { background:#121a30; border-radius:10px; padding:14px 16px; border:1px solid rgba(56,189,248,0.25); }
+  .m-val { font-size:22px; font-weight:700; color:#38bdf8; }
+  .m-lbl { font-size:13px; color:#94a3b8; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:12px; text-align:left; border-bottom:1px solid rgba(148,163,184,0.14); }
+  th { color:#38bdf8; background:#121a30; }
+  .drift { color:#f43f5e; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>VS Code / Antigravity UI Control Drift Audit</h1>
+    <p class="sub">Live 1347×751 IDE screenshot overlaid with real Accessibility Tree bounding boxes vs. screenshot-only pixel guesses</p>
+    <div class="legend">
+      <div class="leg-item"><span class="dot-g"></span><span>openSkydive UIA Tree Box (0 px error)</span></div>
+      <div class="leg-item"><span class="dot-r"></span><span>Vision-Only Pixel Guess (avg 29.6 px drift)</span></div>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="m-box"><div class="m-val">5</div><div class="m-lbl">Controls Audited</div></div>
+    <div class="m-box"><div class="m-val">29.6 px</div><div class="m-lbl">Avg Vision Drift</div></div>
+    <div class="m-box"><div class="m-val">0 px</div><div class="m-lbl">UIA Tree Error</div></div>
+  </div>
+  <div class="card" style="padding:14px;">
+    <svg viewBox="0 0 1347 751" style="width:100%; height:auto; display:block; border-radius:10px; border:1px solid rgba(148,163,184,0.25);">
+      <image href="../inputs/1_vscode_screen.png" x="0" y="0" width="1347" height="751"/>
+
+      <!-- Explorer -->
+      <rect x="52" y="42" width="202" height="625" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="2.5"/>
+      <rect x="52" y="42" width="84" height="22" fill="#10b981"/>
+      <text x="58" y="58" fill="#060913" font-size="13" font-weight="700">Explorer</text>
+      <circle cx="136" cy="340" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+
+      <!-- README.md Editor -->
+      <rect x="256" y="102" width="1085" height="618" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-width="2.5"/>
+      <rect x="256" y="102" width="142" height="22" fill="#10b981"/>
+      <text x="262" y="118" fill="#060913" font-size="13" font-weight="700">README.md Editor</text>
+      <circle cx="814" cy="426" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+
+      <!-- Open Preview Button -->
+      <rect x="1140" y="46" width="28" height="28" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.5"/>
+      <rect x="1032" y="46" width="104" height="22" fill="#10b981"/>
+      <text x="1038" y="62" fill="#060913" font-size="13" font-weight="700">Open Preview</text>
+      <circle cx="1126" cy="82" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+
+      <!-- Search Button -->
+      <rect x="1096" y="10" width="26" height="26" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.5"/>
+      <rect x="1024" y="10" width="68" height="22" fill="#10b981"/>
+      <text x="1030" y="26" fill="#060913" font-size="13" font-weight="700">Search</text>
+      <circle cx="1076" cy="34" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+
+      <!-- Problems Status -->
+      <rect x="32" y="724" width="78" height="24" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.5"/>
+      <rect x="114" y="724" width="78" height="22" fill="#10b981"/>
+      <text x="120" y="740" fill="#060913" font-size="13" font-weight="700">Problems</text>
+      <circle cx="96" cy="712" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Control</th><th>Role</th><th>UIA Center</th><th>Vision Guess</th><th>Pixel Drift</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Explorer</td><td>Tree</td><td>(153, 354)</td><td>(136, 340)</td><td>22.0 px</td><td><span class="drift">Missed</span></td></tr>
+        <tr><td>README.md Editor</td><td>Document</td><td>(798, 411)</td><td>(814, 426)</td><td>21.9 px</td><td><span class="drift">Missed</span></td></tr>
+        <tr><td>Open Preview</td><td>Button</td><td>(1154, 60)</td><td>(1126, 82)</td><td>35.6 px</td><td><span class="drift">Missed</span></td></tr>
+        <tr><td>Search</td><td>Button</td><td>(1109, 23)</td><td>(1076, 34)</td><td>34.8 px</td><td><span class="drift">Missed</span></td></tr>
+        <tr><td>Problems</td><td>StatusBar</td><td>(71, 736)</td><td>(96, 712)</td><td>33.9 px</td><td><span class="drift">Missed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

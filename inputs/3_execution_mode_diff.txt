@@ -1,0 +1,9 @@
+TASK_PROMPT: Create an Archive folder in Documents, move 3 old .log files into it, and write a 3-bullet summary in Q4_Notes.txt.
+MODES: Dry Run, Guide, Act
+EXPECTED_STEPS:
+1. Inspect Documents directory listing
+2. Create Archive folder
+3. Move 3 .log files to Archive
+4. Open or create Q4_Notes.txt
+5. Write 3-bullet summary and save
+

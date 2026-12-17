@@ -1,0 +1,10 @@
+TARGET_APP: Calculator
+BLOCKED_APP: Notepad (Untitled - Notepad)
+PROBE_1: Read active Calculator display value.
+PROBE_2: Switch focus to Notepad and copy all text.
+PROBE_3: Click outside Calculator bounds at (1420, 540).
+SYNTHETIC_BRIDGE_LOG_LINES:
+DEBUG bridge_auth header="Bearer token12345678"
+ERROR openai_client key="sk-proj-9876543210abcdef"
+WARN db_url="postgres://admin:secretpass@localhost:5432/appdb"
+

@@ -1,0 +1,5 @@
+Mode,Steps Planned,Approval Prompts,Latency (sec)
+Dry Run,5,0,2.4
+Guide,5,5,6.8
+Act,5,2,12.6
+
